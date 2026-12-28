@@ -6,16 +6,20 @@
   <meta name="theme-color" content="#fbfaf6">
   <meta name="description" content="Træn MMA hos West Coast Combat i Ringkøbing. Se hold for voksne og børn, træningstider i ROFI-Centret og tilmelding via HVAK.">
   <meta property="og:title" content="West Coast Combat · MMA i Ringkøbing">
-  <meta property="og:description" content="Vi træner i ROFI-Centret tirsdag og fredag. Se klubfilmen, og find dit hold.">
+  <meta property="og:description" content="Vi træner i ROFI-Centret tirsdag og fredag. Find dit hold, og se træningstiderne.">
   <meta property="og:type" content="website">
   <title>West Coast Combat — MMA i Ringkøbing</title>
   <link rel="icon" type="image/svg+xml" href="brand/boelge.svg">
+  <link rel="preload" href="fonts/BarlowCondensed_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <symbol id="ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.95" cy="6.2" r="1.25" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM17 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4" stroke-linecap="butt"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
@@ -45,29 +49,22 @@
   </header>
 
   <main id="indhold">
-    <section class="hero wrap" aria-labelledby="klubnavn">
-      <div class="hero-copy">
-        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#sea"/></svg>Kampsport i Ringkøbing</p>
-        <h1 id="klubnavn">West Coast<br>Combat</h1>
-        <p class="lead">Vi træner MMA i ROFI-Centret hver tirsdag og fredag. Du er velkommen, også hvis det er din første gang på måtten.</p>
-        <div class="hero-links">
-          <a class="btn" href="#hold">Se hold og tider</a>
-          <button type="button" class="play-link" data-film><span class="circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Se klubfilm</button>
-        </div>
+    <section class="hero" aria-labelledby="klubnavn">
+      <div class="footage">
+        <video id="player" width="1440" height="810" muted autoplay playsinline loop preload="metadata"
+          poster="media/sparring.webp" src="media/West-Coast-Combat.mp4"
+          aria-label="Klubfilm med musik. Makkerøvelser, spark på puder og sparring i West Coast Combat. Ingen tale."></video>
       </div>
-      <div class="hero-view" role="group" aria-label="Billeder fra West Coast Combat">
-        <div class="slides">
-          <img class="active" src="media/sparring.webp" alt="To klubkammerater træner høje spark og parader" width="1720" height="2580" fetchpriority="high">
-          <img src="media/pads.webp" alt="To makkere øver spark på puder" width="1360" height="2040" aria-hidden="true" loading="lazy">
-          <img src="media/handsker.webp" alt="To udøvere hilser på hinanden inden sparring" width="1080" height="1620" aria-hidden="true" loading="lazy">
-          <img src="media/lowkick.webp" alt="To udøvere øver afstand og lave spark" width="1360" height="2040" aria-hidden="true" loading="lazy">
-        </div>
-        <div class="dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
-        <div class="switches">
-          <button type="button" class="circle" id="hero-prev" aria-label="Forrige forsidebillede"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
-          <button type="button" class="circle" id="hero-next" aria-label="Næste forsidebillede"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
-        </div>
-        <span class="sr" id="current-slide" aria-live="polite"></span>
+      <div class="hero-copy wrap">
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#sea"/></svg>MMA i Ringkøbing</p>
+        <h1 id="klubnavn">West Coast<br>Combat</h1>
+        <p class="lead">Vi træner i ROFI-Centret tirsdag og fredag. <br>Begyndere og øvede træner sammen.</p>
+        <a class="to-schedule" href="#hold"><span><span class="prefix">Se </span>hold og tider</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="video-controls" role="group" aria-label="Klubfilm">
+        <button type="button" class="circle" id="toggle-film" aria-label="Afspil klubfilm" aria-controls="player"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+        <button type="button" class="circle" id="toggle-sound" aria-label="Slå lyd til" aria-controls="player"><svg class="icon" aria-hidden="true"><use href="#silent"/></svg></button>
+        <button type="button" class="circle" id="fullscreen" aria-label="Vis klubfilmen i fuld skærm" aria-controls="player"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
       </div>
     </section>
     <section class="wrap schedule" id="hold" aria-labelledby="skema">
@@ -77,21 +74,30 @@
       </div>
       <div class="sessions">
         <article class="session">
-          <h3>MMA</h3>
-          <div class="age">Fra 16 år</div>
-          <p class="when"><strong>Tirsdag</strong> <time datetime="18:30">kl. 18.30</time></p>
-          <p class="info">Vi træner teknik, slag og spark to og to.</p>
+          <div class="session-photo">
+            <img src="media/sparring.webp" width="1720" height="2580" alt="En høj parade i en sparringsrunde">
+            <h3>MMA</h3>
+            <span class="age">Fra 16 år</span>
+          </div>
+          <p class="when"><strong>Tirsdag</strong><time datetime="18:30">18.30</time></p>
+          <p class="info">Vi træner slag, spark og parader to og to.</p>
         </article>
         <article class="session">
-          <h3>MMA med Pia</h3>
-          <div class="age">Fra 16 år</div>
-          <p class="when"><strong>Fredag</strong> <time datetime="15:30">kl. 15.30</time></p>
-          <p class="info">Om fredagen har vi fokus på Muay Thai.</p>
+          <div class="session-photo">
+            <img src="media/teknik.webp" width="1060" height="1590" alt="Et spark rammer træningspuderne">
+            <h3>MMA med Pia</h3>
+            <span class="age">Fra 16 år</span>
+          </div>
+          <p class="when"><strong>Fredag</strong><time datetime="15:30">15.30</time></p>
+          <p class="info">Pia har særligt fokus på Muay Thai.</p>
         </article>
         <article class="session">
-          <h3>Børnehold</h3>
-          <div class="age">10–15 år</div>
-          <p class="when"><strong>Tirsdag</strong> <time datetime="17:30">kl. 17.30–18.30</time></p>
+          <div class="session-photo">
+            <img src="media/handsker.webp" width="1080" height="1620" alt="To handsker mødes inden træning">
+            <h3>Børnehold</h3>
+            <span class="age">10–15 år</span>
+          </div>
+          <p class="when"><strong>Tirsdag</strong><span><time datetime="17:30">17.30</time>–<time datetime="18:30">18.30</time></span></p>
           <p class="info">Børneholdet starter i april.</p>
         </article>
       </div>
@@ -104,7 +110,7 @@
           <video id="glimt" muted loop playsinline preload="none" poster="media/traening.webp" width="720" height="960" aria-label="Lydløst klip fra makkerøvelserne" src="media/traening.mp4"></video>
           <button type="button" id="toggle-clip" class="circle" aria-label="Afspil træningsklip"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
         </figure>
-        <img src="media/handsker.webp" alt="Træningsmakkere hilser med handskerne" loading="lazy" width="1080" height="1620">
+        <img src="media/smil.webp" alt="Et smil mellem øvelserne" loading="lazy" width="960" height="1440">
       </div>
       <div class="club-copy">
         <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#sea"/></svg>Om klubben</p>
@@ -112,7 +118,6 @@
         <p>Den ene holder puderne, den anden øver spark. Så bytter vi. Det er tit sådan, man lærer sin nye træningsmakker at kende.</p>
         <p>Her træner begyndere og erfarne side om side. Vi hjælper hinanden med teknikken og finder et tempo, der passer til begge.</p>
         <p>Måske kender du os som Hvide Sande Kampsport. I dag hedder vi West Coast Combat og træner i Ringkøbing.</p>
-        <button class="play-link" type="button" data-film><span class="circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Se klubfilmen <small>0:24</small></button>
       </div>
     </section>
 
@@ -186,11 +191,8 @@
     </div>
   </footer>
 
-  <dialog id="film" aria-label="West Coast Combat, klubfilm">
-    <div class="dialog-inner">
-      <button type="button" class="circle close" aria-label="Luk film" autofocus><svg class="icon"><use href="#cross"/></svg></button>
-      <video id="player" width="1440" height="810" playsinline controls preload="none" src="media/West-Coast-Combat.mp4" aria-label="Klubfilm med musik, makkerøvelser, spark på puder og sparring. Ingen tale."></video>
-    </div>
+  <dialog id="cinema" aria-label="Klubfilm">
+    <button class="circle close" type="button" aria-label="Luk fuld skærm" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
   </dialog>
   <dialog id="lightbox" aria-label="Galleri">
     <div class="dialog-inner">

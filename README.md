@@ -6,9 +6,9 @@ Hjemmeside for MMA-klubben West Coast Combat i Ringkøbing.
 
 - Find holdtider, kontingent, klublinks og tekster i `dist/index.html`.
 - Ret typografi, farver, afstande og mobilvisning i `dist/style.css`.
-- Mobilmenuen, filmvisningen og gallerierne findes i `dist/app.js`.
+- Mobilmenuen, filmvisningen og galleriet findes i `dist/app.js`.
 - Fotos og videoer ligger i `dist/media/`. Gem billedfiler i WebP og videofiler i MP4.
-- Bølgemærket ligger i `dist/brand/`. Manrope og DM Sans er gemt lokalt i `dist/fonts/` med licenser.
+- Bølgemærket ligger i `dist/brand/`. Manrope, Barlow Condensed og DM Sans er gemt lokalt i `dist/fonts/` med licenser.
 
 ## Lokal visning
 

@@ -30,57 +30,123 @@ header.addEventListener("focusout", e => {
 });
 window.matchMedia("(max-width: 910px)").addEventListener("change", () => menu(false));
 
-// Afspil kun det lydløse klip, mens det er synligt.
-const clip = $("#glimt");
-const clipButton = $("#toggle-clip");
-let visible = false;
-let allowLoop = !reducedMotion.matches && !navigator.connection?.saveData;
-clip.muted = true;
-function clipState() {
-  const playing = !clip.paused;
-  clipButton.querySelector("use").setAttribute("href", playing ? "#pause" : "#play");
-  clipButton.setAttribute("aria-label", playing ? "Sæt træningsklip på pause" : "Afspil træningsklip");
+// Afspil kun videoer, der er synlige. Husk, hvis gæsten selv har sat en film på pause.
+const player = $("#player");
+const cinema = $("#cinema");
+const footage = $(".footage");
+const soundButton = $("#toggle-sound");
+const fullButton = $("#fullscreen");
+const canAutoplay = () => !reducedMotion.matches && !navigator.connection?.saveData;
+const expanded = () => cinema.open || document.fullscreenElement === player || player.webkitDisplayingFullscreen;
+const videos = [
+  {node:player, button:$("#toggle-film"), label:"klubfilm"},
+  {node:$("#glimt"), button:$("#toggle-clip"), label:"træningsklip"}
+];
+function iconButton(button, icon, label) {
+  button.querySelector("use").setAttribute("href", "#" + icon);
+  button.setAttribute("aria-label", label);
+  button.title = label;
 }
 function syncClip() {
-  if (visible && allowLoop && !document.hidden && !$("dialog[open]")) {
-    clip.play().catch(clipState);
-  } else {
-    clip.pause();
+  for (const {node, visible, enabled, update} of videos) {
+    if (node === player && expanded()) continue;
+    const active = enabled && visible && !document.hidden && !$("dialog[open]");
+    if (node === player) node.autoplay = Boolean(active);
+    if (active) {
+      if (node.paused) node.play().catch(update);
+    } else {
+      node.pause();
+    }
   }
 }
-clip.addEventListener("play", clipState);
-clip.addEventListener("pause", clipState);
-clipButton.addEventListener("click", () => {
-  allowLoop = clip.paused;
-  if (allowLoop) visible = true;
-  syncClip();
-});
-const watcher = new IntersectionObserver(([entry]) => {
-  visible = entry.intersectionRatio >= 0.18;
-  syncClip();
-}, {threshold:[0,0.18]});
-watcher.observe(clip);
+for (const item of videos) {
+  const {node, button, label} = item;
+  node.muted = true;
+  item.enabled = canAutoplay();
+  if (!item.enabled) node.autoplay = false;
+  item.update = () => iconButton(button, node.paused ? "play" : "pause",
+    node.paused ? "Afspil " + label : "Sæt " + label + " på pause");
+  item.update();
+  node.addEventListener("play", item.update);
+  node.addEventListener("pause", item.update);
+  button.addEventListener("click", () => {
+    item.enabled = node.paused;
+    item.visible = true;
+    syncClip();
+  });
+  const watcher = new IntersectionObserver(([entry]) => {
+    item.visible = entry.isIntersecting && entry.intersectionRatio >= .12;
+    syncClip();
+  }, {threshold:[0,.12]});
+  watcher.observe(node);
+}
 reducedMotion.addEventListener("change", () => {
-  allowLoop = !reducedMotion.matches && !navigator.connection?.saveData;
+  for (const item of videos) item.enabled = canAutoplay();
   syncClip();
 });
 document.addEventListener("visibilitychange", syncClip);
 
-// Filmen starter altid efter et aktivt valg og stopper, når dialogen lukkes.
-const film = $("#film");
-const player = $("#player");
-document.querySelectorAll("[data-film]").forEach(button => {
-  button.addEventListener("click", () => {
-    film.showModal();
-    syncClip();
-    player.play().catch(() => { player.controls = true; });
-  });
-});
-film.addEventListener("close", () => {
-  player.pause();
-  player.currentTime = 0;
+function updateSound() {
+  iconButton(soundButton, player.muted ? "silent" : "sound", player.muted ? "Slå lyd til" : "Slå lyd fra");
+}
+player.addEventListener("volumechange", updateSound);
+soundButton.addEventListener("click", () => { player.muted = !player.muted; });
+updateSound();
+player.addEventListener("loadeddata", () => player.classList.add("loaded"));
+if (player.readyState >= 2) player.classList.add("loaded");
+
+// Den lydløse forside går direkte tilbage til træningen inden slutskiltet.
+// Med lyd eller i fuld skærm vises hele den oprindelige film.
+const endCard = 21.6;
+function updateFrame() {
+  const skipCard = player.muted && !expanded();
+  if (skipCard && player.currentTime >= endCard - .10 && !player.seeking) player.currentTime = 0;
+  player.classList.toggle("credits", !skipCard && player.currentTime >= endCard - .02);
+}
+if ("requestVideoFrameCallback" in player) {
+  function nextFrame() {
+    updateFrame();
+    player.requestVideoFrameCallback(nextFrame);
+  }
+  player.requestVideoFrameCallback(nextFrame);
+} else {
+  player.addEventListener("timeupdate", updateFrame);
+}
+function exitFilm() {
+  if (expanded()) return;
+  player.controls = false;
+  videos[0].enabled = !player.paused;
+  updateFrame();
+  syncClip();
+}
+// Indlejrede browsere kan afvise fuldskærm. Behold samme afspiller og position.
+function showCinema() {
+  const resume = !player.paused;
+  cinema.showModal();
+  cinema.append(player);
+  if (resume) player.play().catch(videos[0].update);
+}
+cinema.addEventListener("close", () => {
+  const resume = !player.paused;
+  footage.append(player);
+  player.controls = false;
+  videos[0].enabled = resume;
+  updateFrame();
   syncClip();
 });
+fullButton.addEventListener("click", async () => {
+  player.controls = true;
+  try {
+    if (document.fullscreenEnabled && player.requestFullscreen) await player.requestFullscreen();
+    else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
+    else showCinema();
+  } catch {
+    showCinema();
+  }
+});
+document.addEventListener("fullscreenchange", exitFilm);
+player.addEventListener("webkitendfullscreen", exitFilm);
+
 document.querySelectorAll("dialog").forEach(modal => {
   modal.querySelector(".close").addEventListener("click", () => modal.close());
   modal.addEventListener("click", event => {
@@ -149,36 +215,4 @@ full.addEventListener("touchend", e => {
   const dy = e.changedTouches[0].clientY - touch.clientY;
   if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) selectPhoto(photoIndex + (dx > 0 ? -1 : 1));
   touch = null;
-}, {passive:true});
-
-// Forsidebillederne skifter kun, når den besøgende vælger det.
-const slides = [...document.querySelectorAll(".slides img")];
-const dots = [...document.querySelectorAll(".dots i")];
-let selected = 0;
-function moveSlide(step) {
-  selected = (selected + step + slides.length) % slides.length;
-  slides.forEach((image, i) => {
-    image.classList.toggle("active", i === selected);
-    image.setAttribute("aria-hidden", String(i !== selected));
-    dots[i].classList.toggle("active", i === selected);
-  });
-  $("#current-slide").textContent = slides[selected].alt;
-}
-$("#hero-next").addEventListener("click", () => moveSlide(1));
-$("#hero-prev").addEventListener("click", () => moveSlide(-1));
-const slidesBox = $(".hero-view");
-slidesBox.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") moveSlide(1);
-  if (e.key === "ArrowLeft") moveSlide(-1);
-});
-let start = null;
-slidesBox.addEventListener("touchstart", e => {
-  start = e.touches.length === 1 ? e.touches[0] : null;
-}, {passive:true});
-slidesBox.addEventListener("touchend", e => {
-  if (!start) return;
-  const dx = e.changedTouches[0].clientX - start.clientX;
-  const dy = e.changedTouches[0].clientY - start.clientY;
-  if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) moveSlide(dx > 0 ? -1 : 1);
-  start = null;
 }, {passive:true});
