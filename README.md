@@ -16,4 +16,4 @@ Hjemmeside for MMA-klubben West Coast Combat i Ringkøbing.
 
 ## Udgivelse
 
-Render følger `main` og udgiver indholdet af `dist` som et statisk website. Kør `node tjek.mjs` fra projektets rod for at teste filhenvisninger, navigationsmål, JavaScript og mediefiler. Den samme kontrol køres inden udgivelse.
+Render følger `main` og udgiver indholdet af `dist` som et statisk website. Kør `node tjek.mjs` fra projektets rod for at teste filhenvisninger, navigationsmål, JavaScript og mediefiler. Efter kontrollen opdaterer scriptet versionsnumrene på CSS og JavaScript i `dist/index.html`, hvis filerne er ændret. Render kører samme script ved hver udgivelse.

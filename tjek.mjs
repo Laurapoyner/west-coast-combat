@@ -1,4 +1,5 @@
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
@@ -24,7 +25,7 @@ for (const [, ref] of links) {
     continue;
   }
   if (/^https:\/\//.test(ref)) continue;
-  const path = join(root, ref);
+  const path = join(root, ref.split('?')[0]);
   assert(statSync(path).isFile() && statSync(path).size > 0, 'Mangler filen ' + ref);
   if (ref.endsWith('.mp4') || ref.endsWith('.webp')) media.add(ref);
 }
@@ -38,3 +39,13 @@ for (const [, id] of js.matchAll(/\$\("#([a-z0-9-]+)"\)/gi)) {
   assert(ids.includes(id), 'Manglende id i HTML ' + id);
 }
 console.log('Kontrol gennemført for', links.length, 'henvisninger og', media.size, 'mediefiler.');
+
+// Nye adresser ved ændringer, så en gemt CSS- eller JS-fil ikke blandes med ny HTML.
+const versioned = html.replace(/"(style\.css|app\.js)(?:\?v=[0-9a-f]+)?"/g, (_, file) => {
+  const version = createHash('sha256').update(read(file)).digest('hex').slice(0, 12);
+  return `"${file}?v=${version}"`;
+});
+if (versioned !== html) {
+  writeFileSync(join(root, 'index.html'), versioned);
+  console.log('Opdaterede filversioner i dist/index.html.');
+}
