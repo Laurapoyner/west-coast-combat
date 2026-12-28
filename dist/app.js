@@ -47,32 +47,97 @@ function iconButton(button, icon, label) {
   button.setAttribute("aria-label", label);
   button.title = label;
 }
+const startButton = $("#start-film");
+const original = player.querySelector("source:not([media])").src;
+const shortFilm = () => player.currentSrc !== original && player.src !== original;
+const hero = videos[0];
+
+// Vent på afspilning, ikke bare en anmodning om at starte.
+// Nogle indbyggede browsere venter på et tryk uden at afvise play().
+let startTimer;
+function offerStart(delay = 0) {
+  clearTimeout(startTimer);
+  const show = () => {
+    startButton.hidden = hero.playing || !hero.visible || expanded();
+  };
+  if (delay) startTimer = setTimeout(show, delay);
+  else show();
+}
+function playbackState(item, playing) {
+  const {node, button, label} = item;
+  item.playing = playing;
+  iconButton(button, playing ? "pause" : "play",
+    playing ? "Sæt " + label + " på pause" : "Afspil " + label);
+  if (node !== player) return;
+  if (playing || !item.visible || expanded()) {
+    clearTimeout(startTimer);
+    startButton.hidden = true;
+  } else {
+    offerStart(item.enabled && !node.error ? 1800 : 0);
+  }
+}
+function playClip(item) {
+  const {node} = item;
+  if (node.error) node.load();
+  const attempt = node.play();
+  attempt?.catch(error => {
+    if (error.name === "AbortError" || item.playing) return;
+    if (error.name === "NotAllowedError") item.enabled = false;
+    playbackState(item, false);
+    if (item === hero) offerStart();
+  });
+}
 function syncClip() {
-  for (const {node, visible, enabled, update} of videos) {
-    if (node === player && expanded()) continue;
-    const active = enabled && visible && !document.hidden && !$("dialog[open]");
-    if (node === player) node.autoplay = Boolean(active);
-    if (active) {
-      if (node.paused) node.play().catch(update);
+  for (const item of videos) {
+    const {node, enabled, visible} = item;
+    if (visible === undefined || (item === hero && expanded())) continue;
+    if (visible && enabled && !document.hidden && !$("dialog[open]")) {
+      if (node.paused) playClip(item);
     } else {
       node.pause();
     }
+    if (item === hero && !item.playing) playbackState(item, false);
   }
 }
+function startClip(item) {
+  item.enabled = true;
+  item.visible = true;
+  // Afbryd en eventuel start, der stadig venter uden at vise billeder.
+  if (!item.playing && !item.node.paused) item.node.pause();
+  if (item === hero) {
+    startButton.hidden = true;
+    offerStart(1800);
+  }
+  // Bevar brugerens tryk i samme hændelse som play() på iPhone.
+  playClip(item);
+}
+startButton.addEventListener("click", () => startClip(hero));
 for (const item of videos) {
-  const {node, button, label} = item;
+  const {node, button} = item;
+  node.defaultMuted = true;
   node.muted = true;
+  node.playsInline = true;
   item.enabled = canAutoplay();
-  if (!item.enabled) node.autoplay = false;
-  item.update = () => iconButton(button, node.paused ? "play" : "pause",
-    node.paused ? "Afspil " + label : "Sæt " + label + " på pause");
-  item.update();
-  node.addEventListener("play", item.update);
-  node.addEventListener("pause", item.update);
+  if (!item.enabled) {
+    node.autoplay = false;
+    node.pause();
+  }
+  const confirm = () => {
+    if (!item.playing && !node.paused && node.currentTime > 0 && node.readyState >= 2) {
+      playbackState(item, true);
+    }
+  };
+  playbackState(item, false);
+  node.addEventListener("playing", confirm);
+  node.addEventListener("timeupdate", confirm);
+  for (const event of ["pause", "waiting", "emptied", "error"]) {
+    node.addEventListener(event, () => playbackState(item, false));
+  }
   button.addEventListener("click", () => {
-    item.enabled = node.paused;
-    item.visible = true;
-    syncClip();
+    if (!item.playing) return startClip(item);
+    item.enabled = false;
+    node.autoplay = false;
+    node.pause();
   });
   const watcher = new IntersectionObserver(([entry]) => {
     item.visible = entry.isIntersecting && entry.intersectionRatio >= .12;
@@ -85,12 +150,25 @@ reducedMotion.addEventListener("change", () => {
   syncClip();
 });
 document.addEventListener("visibilitychange", syncClip);
+window.addEventListener("pageshow", syncClip);
 
+// Skift først til originalen med musik, når den efterspørges.
+function selectOriginal() {
+  if (!shortFilm()) return;
+  const position = player.currentTime;
+  player.src = original;
+  if (position > 0) player.currentTime = position;
+}
 function updateSound() {
   iconButton(soundButton, player.muted ? "silent" : "sound", player.muted ? "Slå lyd til" : "Slå lyd fra");
 }
 player.addEventListener("volumechange", updateSound);
-soundButton.addEventListener("click", () => { player.muted = !player.muted; });
+soundButton.addEventListener("click", () => {
+  const unmute = player.muted;
+  if (unmute) selectOriginal();
+  player.muted = !unmute;
+  if (unmute) startClip(hero);
+});
 updateSound();
 player.addEventListener("loadeddata", () => player.classList.add("loaded"));
 if (player.readyState >= 2) player.classList.add("loaded");
@@ -99,6 +177,7 @@ if (player.readyState >= 2) player.classList.add("loaded");
 // Med lyd eller i fuld skærm vises hele den oprindelige film.
 const endCard = 21.6;
 function updateFrame() {
+  if (shortFilm()) return;
   const skipCard = player.muted && !expanded();
   if (skipCard && player.currentTime >= endCard - .10 && !player.seeking) player.currentTime = 0;
   player.classList.toggle("credits", !skipCard && player.currentTime >= endCard - .02);
@@ -115,7 +194,7 @@ if ("requestVideoFrameCallback" in player) {
 function exitFilm() {
   if (expanded()) return;
   player.controls = false;
-  videos[0].enabled = !player.paused;
+  hero.enabled = !player.paused;
   updateFrame();
   syncClip();
 }
@@ -124,18 +203,20 @@ function showCinema() {
   const resume = !player.paused;
   cinema.showModal();
   cinema.append(player);
-  if (resume) player.play().catch(videos[0].update);
+  if (resume) playClip(hero);
 }
 cinema.addEventListener("close", () => {
   const resume = !player.paused;
   footage.append(player);
   player.controls = false;
-  videos[0].enabled = resume;
+  hero.enabled = resume;
   updateFrame();
   syncClip();
 });
 fullButton.addEventListener("click", async () => {
+  selectOriginal();
   player.controls = true;
+  if (player.paused) startClip(hero);
   try {
     if (document.fullscreenEnabled && player.requestFullscreen) await player.requestFullscreen();
     else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();

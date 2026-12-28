@@ -101,6 +101,12 @@ h1 {font-size:clamp(92px,min(8.6vw,14.5svh),186px);line-height:.88;letter-spacin
 .video-controls {position:absolute;right:clamp(28px,3vw,70px);bottom:clamp(25px,2.4vw,55px);display:flex;align-items:center;gap:10px}
 .video-controls button {background:#0b1c2244;backdrop-filter:blur(8px);border-color:#ffffffa8}
 .video-controls button:hover:not(:disabled) {background:var(--bg);border-color:var(--bg);color:var(--ink)}
+#start-film {
+  position:absolute;z-index:1;left:71%;top:45%;transform:translate(-50%,-50%);
+  width:64px;height:64px;color:white;background:#0d252ed9;
+  border:1px solid #fffc;border-radius:50%;box-shadow:0 3px 20px #0003;
+}
+#start-film .icon {width:27px;height:27px;margin:auto}
 .switches {display:flex;gap:10px}
 .club-pictures .circle {background:var(--bg);border:none;width:43px;height:43px}
 .club-pictures .circle:hover {background:#e8e4da;color:var(--ink)}
@@ -292,6 +298,7 @@ dialog .close {position:absolute;top:-57px;right:0;z-index:1}
 }
 @media(max-width:740px) {
   .hero {align-items:end;min-height:0;--video-height:clamp(312px,94vw,465px)}
+  #start-film {left:50%;top:calc(var(--video-height) * .38)}
   .footage {inset:0 0 auto;height:var(--video-height)}
   .footage::after {background:linear-gradient(0deg,var(--ocean) 0%,rgba(9,39,47,.70) 20%,rgba(7,28,30,.12) 48%,transparent 60%)}
   .footage video.credits {object-position:50% 20%;padding-left:0}

@@ -11,8 +11,8 @@
   <title>West Coast Combat — MMA i Ringkøbing</title>
   <link rel="icon" type="image/svg+xml" href="brand/boelge.svg">
   <link rel="preload" href="fonts/BarlowCondensed_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4aeb517ef38a">
-  <script defer src="app.js?v=914dbd292a98"></script>
+  <link rel="stylesheet" href="style.css?v=a53497282912">
+  <script defer src="app.js?v=fc0c1b87f069"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -51,10 +51,14 @@
   <main id="indhold">
     <section class="hero" aria-labelledby="klubnavn">
       <div class="footage">
-        <video id="player" width="1440" height="810" muted autoplay playsinline loop preload="metadata"
-          poster="media/sparring.webp" src="media/West-Coast-Combat.mp4"
-          aria-label="Klubfilm med musik. Makkerøvelser, spark på puder og sparring i West Coast Combat. Ingen tale."></video>
+        <video id="player" width="1440" height="810" muted autoplay playsinline webkit-playsinline loop preload="auto"
+          poster="media/sparring.webp" aria-label="Klubfilm med makkerøvelser, spark på puder og sparring. Ingen tale.">
+          <source src="media/West-Coast-Combat.mp4" type="video/mp4">
+        </video>
       </div>
+      <button type="button" id="start-film" aria-label="Start videoen" aria-controls="player" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+      </button>
       <div class="hero-copy wrap">
         <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#sea"/></svg>MMA i Ringkøbing</p>
         <h1 id="klubnavn">West Coast<br>Combat</h1>
