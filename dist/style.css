@@ -184,7 +184,8 @@ footer {overflow:hidden}
 .footer-main .inline,.ig-link {display:inline-flex;align-items:center;gap:9px;font-size:16px;margin-top:8px}
 .ig-link {font-weight:700}
 .ig-link .icon {width:19px;height:19px}
-.bottom {padding:21px 0 28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--body);font-size:14px}
+.bottom {padding:21px 0 28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;color:var(--body);font-size:14px}
+.bottom > a {justify-self:end}
 
 /* Billedvisning */
 body:has(dialog[open]) {overflow:hidden}
@@ -268,7 +269,8 @@ dialog .close {position:absolute;top:-57px;right:0;z-index:1}
   summary {font-size:16px}
   .footer-main {grid-template-columns:1fr;gap:31px;padding-block:38px}
   .footer-main h3 {font-size:19px;margin-bottom:7px}
-  .bottom {font-size:13px}
+  .bottom {font-size:13px;grid-template-columns:1fr auto}
+  .bottom .credit {grid-column:1 / -1;grid-row:2}
   dialog .close {right:3vw}
   #lightbox .back,#lightbox .forward {position:fixed;top:auto;bottom:2.5svh}
   #lightbox .back {left:calc(50% - 56px)}
