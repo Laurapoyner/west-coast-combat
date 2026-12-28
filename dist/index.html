@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfaf6">
+  <meta name="description" content="Træn MMA hos West Coast Combat i Ringkøbing. Se hold for voksne og børn, træningstider i ROFI-Centret og tilmelding via HVAK.">
+  <meta property="og:title" content="West Coast Combat · MMA i Ringkøbing">
+  <meta property="og:description" content="Vi træner i ROFI-Centret tirsdag og fredag. Se klubfilmen, og find dit hold.">
+  <meta property="og:type" content="website">
+  <title>West Coast Combat — MMA i Ringkøbing</title>
+  <link rel="icon" type="image/svg+xml" href="brand/boelge.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.95" cy="6.2" r="1.25" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4" stroke-linecap="butt"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+    <symbol id="sea" viewBox="0 0 42 17"><path d="M1 4Q6 -1 11 4T21 4T31 4T41 4M1 12Q6 7 11 12T21 12T31 12T41 12" fill="none" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  </svg>
+  <a class="skip" href="#indhold">Gå til indhold</a>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="West Coast Combat, forsiden"><img src="brand/boelge.svg" width="56" height="56" alt=""><span>West Coast<br>Combat</span></a>
+      <nav id="menu" aria-label="Hovedmenu">
+        <a href="#hold">Hold og tider</a>
+        <a href="#klubben">Om klubben</a>
+        <a href="#galleri">Galleri</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="social" href="https://www.instagram.com/westcoastcombat6950/" target="_blank" rel="noopener noreferrer" aria-label="West Coast Combat på Instagram"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg></a>
+        <a class="btn small" href="#medlem">Bliv medlem</a>
+        <button id="hamburger" class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Åbn menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="indhold">
+    <section class="hero wrap" aria-labelledby="klubnavn">
+      <div class="hero-copy">
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#sea"/></svg>Kampsport i Ringkøbing</p>
+        <h1 id="klubnavn">West Coast<br>Combat</h1>
+        <p class="lead">Vi træner MMA i ROFI-Centret hver tirsdag og fredag. Du er velkommen, også hvis det er din første gang på måtten.</p>
+        <div class="hero-links">
+          <a class="btn" href="#hold">Se hold og tider</a>
+          <button type="button" class="play-link" data-film><span class="circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Se klubfilm</button>
+        </div>
+      </div>
+      <div class="hero-view" role="group" aria-label="Billeder fra West Coast Combat">
+        <div class="slides">
+          <img class="active" src="media/sparring.webp" alt="To klubkammerater træner høje spark og parader" width="1720" height="2580" fetchpriority="high">
+          <img src="media/pads.webp" alt="To makkere øver spark på puder" width="1360" height="2040" aria-hidden="true" loading="lazy">
+          <img src="media/handsker.webp" alt="To udøvere hilser på hinanden inden sparring" width="1080" height="1620" aria-hidden="true" loading="lazy">
+          <img src="media/lowkick.webp" alt="To udøvere øver afstand og lave spark" width="1360" height="2040" aria-hidden="true" loading="lazy">
+        </div>
+        <div class="dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
+        <div class="switches">
+          <button type="button" class="circle" id="hero-prev" aria-label="Forrige forsidebillede"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button type="button" class="circle" id="hero-next" aria-label="Næste forsidebillede"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+        <span class="sr" id="current-slide" aria-live="polite"></span>
+      </div>
+    </section>
+    <section class="wrap schedule" id="hold" aria-labelledby="skema">
+      <div class="heading-row">
+        <h2 id="skema">Hold og tider</h2>
+        <a class="address" href="https://www.google.com/maps/search/?api=1&amp;query=ROFI-Centret%2C+Kirkevej+26%2C+6950+Ringk%C3%B8bing" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span><strong>ROFI-Centret, annekset</strong>Kirkevej 26, 6950 Ringkøbing</span></a>
+      </div>
+      <div class="sessions">
+        <article class="session">
+          <h3>MMA</h3>
+          <div class="age">Fra 16 år</div>
+          <p class="when"><strong>Tirsdag</strong> <time datetime="18:30">kl. 18.30</time></p>
+          <p class="info">Vi træner teknik, slag og spark to og to.</p>
+        </article>
+        <article class="session">
+          <h3>MMA med Pia</h3>
+          <div class="age">Fra 16 år</div>
+          <p class="when"><strong>Fredag</strong> <time datetime="15:30">kl. 15.30</time></p>
+          <p class="info">Om fredagen har vi fokus på Muay Thai.</p>
+        </article>
+        <article class="session">
+          <h3>Børnehold</h3>
+          <div class="age">10–15 år</div>
+          <p class="when"><strong>Tirsdag</strong> <time datetime="17:30">kl. 17.30–18.30</time></p>
+          <p class="info">Børneholdet starter i april.</p>
+        </article>
+      </div>
+      <p class="after">Vil du prøve en træning? <a class="inline" href="https://www.instagram.com/westcoastcombat6950/" target="_blank" rel="noopener noreferrer">Skriv til os på Instagram</a></p>
+    </section>
+
+    <section class="club wrap" id="klubben" aria-labelledby="om">
+      <div class="club-pictures">
+        <figure>
+          <video id="glimt" muted loop playsinline preload="none" poster="media/traening.webp" width="720" height="960" aria-label="Lydløst klip fra makkerøvelserne" src="media/traening.mp4"></video>
+          <button type="button" id="toggle-clip" class="circle" aria-label="Afspil træningsklip"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+        </figure>
+        <img src="media/handsker.webp" alt="Træningsmakkere hilser med handskerne" loading="lazy" width="1080" height="1620">
+      </div>
+      <div class="club-copy">
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#sea"/></svg>Om klubben</p>
+        <h2 id="om">Vi træner sammen</h2>
+        <p>Den ene holder puderne, den anden øver spark. Så bytter vi. Det er tit sådan, man lærer sin nye træningsmakker at kende.</p>
+        <p>Her træner begyndere og erfarne side om side. Vi hjælper hinanden med teknikken og finder et tempo, der passer til begge.</p>
+        <p>Måske kender du os som Hvide Sande Kampsport. I dag hedder vi West Coast Combat og træner i Ringkøbing.</p>
+        <button class="play-link" type="button" data-film><span class="circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Se klubfilmen <small>0:24</small></button>
+      </div>
+    </section>
+
+    <section id="galleri" class="gallery" aria-labelledby="fotos">
+      <div class="wrap heading-row">
+        <h2 id="fotos">Fra træningen</h2>
+        <div class="switches">
+          <button class="circle" id="rail-prev" type="button" aria-label="Vis forrige billeder"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button class="circle" id="rail-next" type="button" aria-label="Vis næste billeder"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" role="group" aria-label="Billeder fra træningen">
+        <button type="button"><img loading="lazy" src="media/pads.webp" width="1360" height="2040" alt="Et højt spark på træningspuderne"></button>
+        <button type="button"><img loading="lazy" src="media/fokus.webp" width="960" height="1440" alt="Koncentration inden næste slag"></button>
+        <button type="button"><img loading="lazy" src="media/lowkick.webp" width="1360" height="2040" alt="Et lavt spark under sparring"></button>
+        <button type="button"><img loading="lazy" src="media/smil.webp" width="960" height="1440" alt="Et smil mellem øvelserne"></button>
+        <button type="button"><img loading="lazy" src="media/blokering.webp" width="960" height="1440" alt="En blokering med skinnebenet"></button>
+        <button type="button"><img loading="lazy" src="media/parader.webp" width="880" height="1320" alt="Klar med handskerne oppe"></button>
+        <button type="button"><img loading="lazy" src="media/teknik.webp" width="1060" height="1590" alt="Sparketræning to og to"></button>
+        <button type="button"><img loading="lazy" src="media/makker.webp" width="960" height="1440" alt="Forsvar mod et spark på kort afstand"></button>
+        <button type="button"><img loading="lazy" src="media/sparkslag.webp" width="960" height="1440" alt="Nærbillede af et spark mod puden"></button>
+        <button type="button"><img loading="lazy" src="media/sparring.webp" width="1720" height="2580" alt="En høj parade i en sparringsrunde"></button>
+        <button type="button"><img loading="lazy" src="media/handsker.webp" width="1080" height="1620" alt="Et håndtryk med handskerne på"></button>
+      </div>
+      <div class="wrap"><div class="progress"><div></div></div></div>
+    </section>
+
+    <section class="membership wrap" id="medlem" aria-labelledby="tilmelding">
+      <div class="join">
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#sea"/></svg>Medlemskab</p>
+        <h2 id="tilmelding">Bliv medlem</h2>
+        <p>Som voksen betaler du <strong>900 kr. om året.</strong> Du kan træne både tirsdag og fredag på det samme kontingent.</p>
+        <a class="btn" href="https://www.hvak.dk/hold-og-tilmelding/" target="_blank" rel="noopener noreferrer">Tilmeld dig hos HVAK <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="faq">
+        <h3>Godt at vide</h3>
+        <details>
+          <summary>Hvor foregår træningen?</summary>
+          <p>Vi træner i annekset ved ROFI-Centret på <a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=ROFI-Centret%2C+Kirkevej+26%2C+6950+Ringk%C3%B8bing" target="_blank" rel="noopener noreferrer">Kirkevej 26 i Ringkøbing</a>.</p>
+        </details>
+        <details>
+          <summary>Hvordan kommer jeg til en prøvetræning?</summary>
+          <p><a class="inline" href="https://www.instagram.com/westcoastcombat6950/" target="_blank" rel="noopener noreferrer">Skriv til os på Instagram</a> og fortæl, hvilket hold du gerne vil prøve. Så aftaler vi, hvornår du kan komme forbi.</p>
+        </details>
+        <details>
+          <summary>Hvordan melder jeg mig ind?</summary>
+          <p>Du kan tilmelde dig via <a class="inline" href="https://www.hvak.dk/hold-og-tilmelding/" target="_blank" rel="noopener noreferrer">holdoversigten hos HVAK</a>. <a class="inline" href="https://www.instagram.com/westcoastcombat6950/" target="_blank" rel="noopener noreferrer">Skriv til os</a>, hvis du har brug for hjælp til at finde dit hold.</p>
+        </details>
+        <details>
+          <summary>Kan jeg betale uden Visa?</summary>
+          <p>Ja. Kontakt os, så får du en blanket, hvor du skriver navn, adresse og telefonnummer. Derefter kan du betale med MobilePay.</p>
+        </details>
+        <details>
+          <summary>Hvornår starter børneholdet?</summary>
+          <p>Fra april træner børn på 10–15 år om tirsdagen kl. 17.30–18.30. <a class="inline" href="https://www.instagram.com/westcoastcombat6950/" target="_blank" rel="noopener noreferrer">Kontakt os</a> for at høre om opstart, pris og tilmelding.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="#top" aria-label="West Coast Combat, tilbage til toppen"><img src="brand/boelge.svg" width="56" height="56" alt=""><span>West Coast<br>Combat</span></a>
+        <div><h3>Her træner vi</h3><address>ROFI-Centret, annekset<br>Kirkevej 26, 6950 Ringkøbing</address>
+        <a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=ROFI-Centret%2C+Kirkevej+26%2C+6950+Ringk%C3%B8bing" target="_blank" rel="noopener noreferrer">Vis på kort</a></div>
+        <div><h3>Kontakt</h3><p>Skriv til os på Instagram</p>
+        <a class="ig-link" href="https://www.instagram.com/westcoastcombat6950/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg>@westcoastcombat6950</a></div>
+      </div>
+      <div class="bottom"><span>© West Coast Combat</span><a href="#top">Til toppen</a></div>
+    </div>
+  </footer>
+
+  <dialog id="film" aria-label="West Coast Combat, klubfilm">
+    <div class="dialog-inner">
+      <button type="button" class="circle close" aria-label="Luk film" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+      <video id="player" width="1440" height="810" playsinline controls preload="none" src="media/West-Coast-Combat.mp4" aria-label="Klubfilm med musik, makkerøvelser, spark på puder og sparring. Ingen tale."></video>
+    </div>
+  </dialog>
+  <dialog id="lightbox" aria-label="Galleri">
+    <div class="dialog-inner">
+      <button type="button" class="circle close" aria-label="Luk billede" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+      <button class="circle back" type="button" aria-label="Forrige billede"><svg class="icon"><use href="#prev"/></svg></button>
+      <figure><img alt="" id="full"><figcaption aria-live="polite"></figcaption></figure>
+      <button class="circle forward" type="button" aria-label="Næste billede"><svg class="icon"><use href="#next"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
