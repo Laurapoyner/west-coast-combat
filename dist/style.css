@@ -94,6 +94,7 @@ h1,h2,.session h3 {
 }
 h1 {font-size:clamp(92px,min(8.6vw,14.5svh),186px);line-height:.88;letter-spacing:-.002em;margin: .13em 0 .23em -.04em;-webkit-text-stroke:.028em;white-space:nowrap}
 .lead {font-size:clamp(17px,1.32vw,23px);line-height:1.48;letter-spacing:-.01em;max-width:27em;text-shadow:0 1px 5px #051f273d}
+.lead > span {display:block;text-wrap:balance}
 .to-schedule {display:inline-flex;align-items:center;gap:24px;padding:0 20px 0 24px;margin-top:clamp(24px,2.4vw,48px);min-height:51px;background:var(--bg);color:var(--ink);border-radius:30px;font-weight:700;font-size:16px;transition:background .22s}
 .to-schedule:hover {background:#fff}
 .to-schedule .icon {width:20px;height:20px;transition:transform .22s}
@@ -309,7 +310,7 @@ dialog .close {position:absolute;top:-57px;right:0;z-index:1}
   .hero-copy .kicker {gap:10px;font-size:12px;text-shadow:0 1px 4px #0714178c}
   .hero-copy .kicker .icon {width:34px}
   h1 {font-size:clamp(55px,16.7vw,95px);margin:.12em 0 .28em -.04em;line-height:.9}
-  .lead {font-size:16px;line-height:1.48;text-wrap:pretty}
+  .lead {font-size:16px;line-height:1.48}
   .to-schedule .prefix {display:none}
   .to-schedule>span::first-letter {text-transform:uppercase}
   .age {font-size:15px}
@@ -335,7 +336,6 @@ dialog .close {position:absolute;top:-57px;right:0;z-index:1}
   .to-schedule {padding:0 12px;gap:7px;min-height:41px;font-size:14px}
   .to-schedule .icon {width:17px}
   .lead {font-size:15px}
-  .lead br {display:none}
   .age {font-size:14px}
 }
 
